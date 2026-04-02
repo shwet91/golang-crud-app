@@ -1,0 +1,59 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go build
+/bin/
+/build/
+/dist/
+
+# Dependency directories (if not using modules)
+vendor/
+
+# Go workspace file
+go.work
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Coverage files
+coverage.out
+*.coverprofile
+
+# Temporary files
+tmp/
+temp/
+
+# Debug
+debug/
+
+# Node (if you have frontend inside backend repo)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Docker
+*.tar
+
+# Misc
+*.pid
