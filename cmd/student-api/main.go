@@ -12,6 +12,7 @@ import (
 
 	"github.com/shwet91/student-api/internal/config"
 	student "github.com/shwet91/student-api/internal/http/handlers"
+	"github.com/shwet91/student-api/internal/storage/sqlite"
 )
 
 func main() {
@@ -19,6 +20,13 @@ func main() {
 	// load config
 	cfg := config.MustLoad()
 	// database setup
+
+	storage, err := sqlite.New(cfg)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	slog.Info("Storage initialized", slog.String("env", cfg.Env), slog.String("version", "1.0.0"))
 	// setup router
 	router := http.NewServeMux()
 
@@ -26,7 +34,7 @@ func main() {
 		w.Write([]byte("welcome to students api"))
 	})
 
-	router.HandleFunc("POST /api/students", student.New())
+	router.HandleFunc("POST /api/students", student.New(storage))
 
 	server := http.Server{
 		Addr: cfg.Addr,
@@ -56,8 +64,8 @@ func main() {
     defer cancel()
 
 
-	err := server.Shutdown(ctx)
-     if err != nil {
+	if err := server.Shutdown(ctx)
+        err != nil {
 		slog.Error("Failed to sutdown  server", slog.String("error", err.Error()))
 	 }
 
