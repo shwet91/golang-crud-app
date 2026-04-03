@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/shwet91/student-api/internal/config"
+	student "github.com/shwet91/student-api/internal/http/handlers"
 )
 
 func main() {
@@ -24,6 +25,8 @@ func main() {
 	router.HandleFunc("GET /", func (w http.ResponseWriter , r *http.Request)  {
 		w.Write([]byte("welcome to students api"))
 	})
+
+	router.HandleFunc("POST /api/students", student.New())
 
 	server := http.Server{
 		Addr: cfg.Addr,
