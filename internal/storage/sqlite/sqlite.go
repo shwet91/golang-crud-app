@@ -119,3 +119,25 @@ func (s *Sqlite) GetStudents() ([]types.Student, error) {
 
 	return students, nil
 }
+
+func (s *Sqlite) UpdateStudent(id int64, feild string, value interface{}) (types.Student, error) {
+    //  stmt, err := s.Db.Prepare("UPDATE students SET %s = ? WHERE id = ?", feild)
+	 query := fmt.Sprintf("UPDATE students SET %s = ? WHERE id = ?", feild)
+
+	 result, err := s.Db.Exec(query, value, id)
+	 if err != nil {
+		return types.Student{}, fmt.Errorf("query error : %s", err)
+	 }
+
+	 rowsAffeccted, err := result.RowsAffected()
+	 if err != nil {
+		return types.Student{}, err
+	 }
+
+	 if rowsAffeccted == 0 {
+        return types.Student{}, fmt.Errorf("No student found with this id : %d", id)
+	 }
+
+	 return s.GetStudentById(id)
+
+}
