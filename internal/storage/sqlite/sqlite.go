@@ -141,3 +141,22 @@ func (s *Sqlite) UpdateStudent(id int64, feild string, value interface{}) (types
 	 return s.GetStudentById(id)
 
 }
+
+func (s *Sqlite) DeleteStudent(id int64) (error) {
+
+	result, err := s.Db.Exec("DELETE FROM students WHERE id = ?", id)
+	if err != nil {
+        return fmt.Errorf("delete querry error: %v", err)
+	}
+
+	rowsAffected, err := result.RowsAffected()
+	if err != nil {
+		return fmt.Errorf("some error occured : %v", err)
+	}
+
+	if rowsAffected == 0 {
+		return fmt.Errorf("no student found with id : %d", id)
+	}
+
+	return nil
+}

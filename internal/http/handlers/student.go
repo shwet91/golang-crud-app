@@ -134,3 +134,24 @@ func UpdateStudentById(storage storage.Storage) http.HandlerFunc{
 		response.WriteJson(w, http.StatusOK, updatedStudent)
 	}
 }
+
+func DeleteStudent(storage storage.Storage) http.HandlerFunc{
+	return func(w http.ResponseWriter, r *http.Request) {
+		idStr := r.PathValue("id");
+		id, err := strconv.ParseInt(idStr, 10, 8)
+		if err != nil {
+			response.WriteJson(w, http.StatusInternalServerError, response.GeneralError(err))
+			return
+		}
+
+		err2 := storage.DeleteStudent(id)
+		if err2 != nil {
+			response.WriteJson(w, http.StatusInternalServerError, response.GeneralError(err))
+			return
+		}
+
+		response.WriteJson(w, http.StatusOK, map[string]string{
+         "message" : "student deleted sucessfully !",
+		})
+	}
+}
